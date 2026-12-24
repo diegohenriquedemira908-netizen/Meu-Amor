@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7eee9">
+<title>Uma cartinha para você ❤️</title>
+<style>
+  :root { --paper:#fffaf6; --rose:#b9797e; --ink:#665354; --soft:#ead5d0; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; padding:34px 16px;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 15% 15%, #fffaf7 0, transparent 34%),
+                linear-gradient(145deg,#f6e9e5,#f2e1dc 55%,#f9f1ec);
+    color:var(--ink); font-family: Georgia, 'Times New Roman', serif;
+  }
+  .page { width:min(100%,520px); text-align:center; }
+  .eyebrow { letter-spacing:.22em; text-transform:uppercase; font:11px Arial,sans-serif; color:#ad8180; }
+  h1 { font-weight:400; font-size:clamp(30px,8vw,43px); line-height:1.12; margin:13px 0 9px; }
+  .intro { font-size:16px; line-height:1.7; color:#8c7372; margin:0 auto 27px; max-width:340px; }
+  .envelope-wrap { perspective:1000px; margin:0 auto 23px; width:min(100%,360px); }
+  .envelope {
+    position:relative; height:235px; border-radius:7px 7px 13px 13px;
+    background:#e8c9c3; box-shadow:0 18px 40px #98716b2b;
+    overflow:hidden; cursor:pointer; border:1px solid #dfbbb5;
+  }
+  .letter-peek {
+    position:absolute; left:8%; width:84%; height:194px; bottom:13px;
+    background:var(--paper); border:1px solid #efe3dc;
+    transition:transform .8s ease; padding:24px 18px; color:#ad7d7c;
+    font-style:italic; font-size:20px;
+  }
+  .flap {
+    position:absolute; inset:0 0 auto; height:0; border-left:180px solid transparent;
+    border-right:180px solid transparent; border-top:125px solid #d9b2ac;
+    transform-origin:top; transition:transform .7s ease; z-index:4;
+    filter:drop-shadow(0 2px 1px #b98e88);
+  }
+  .front {
+    position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:linear-gradient(32deg,transparent 49.5%,#e2bdb7 50%,transparent 50.6%),
+               linear-gradient(-32deg,transparent 49.5%,#edcfca 50%,transparent 50.6%);
+  }
+  .seal {
+    position:absolute; z-index:5; left:50%; top:51%; transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:#b8797c;color:#fff;
+    display:grid;place-items:center;font-size:22px;box-shadow:0 3px 10px #80535440;
+    transition:opacity .25s ease;
+  }
+  .envelope.open .flap { transform:rotateX(180deg); z-index:1; }
+  .envelope.open .letter-peek { transform:translateY(-118px); }
+  .envelope.open .seal { opacity:0; }
+  .hint { font:12px Arial,sans-serif; color:#a48683; letter-spacing:.04em; margin-bottom:24px; }
+  .letter {
+    display:none; text-align:left; background:var(--paper); padding:clamp(23px,6vw,36px);
+    border:1px solid #eee0d9; box-shadow:0 12px 35px #98716b1c; border-radius:5px;
+    line-height:1.78; font-size:16px; white-space:pre-line; animation:appear .7s ease both;
+  }
+  .letter.visible { display:block; }
+  .letter p { margin:0 0 16px; }
+  .signature { text-align:right; color:#b8797c; font-style:italic; margin-top:20px; }
+  .music {
+    display:inline-flex; align-items:center; gap:10px; margin-top:23px; padding:13px 21px;
+    border:1px solid #d8b4ae; border-radius:30px; text-decoration:none;
+    color:#865e60; background:#fffaf7; font:14px Arial,sans-serif;
+    box-shadow:0 5px 16px #98716b12; transition:transform .2s,background .2s;
+  }
+  .music:hover { transform:translateY(-2px); background:#fff; }
+  .footer { margin-top:27px; font-size:13px; color:#ad8c88; }
+  .flower { color:#c18b8c; font-size:17px; }
+  @keyframes appear { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+  @media (max-width:390px) { .flap {border-left-width:50vw;border-right-width:50vw;} }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">um carinho em forma de carta</div>
+  <h1>Para você, meu amor</h1>
+  <p class="intro">Preparei uma coisinha especial.<br>Toque no envelope para abrir. ❤️</p>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir a cartinha">
+      <div class="letter-peek">Com carinho,<br>para você...</div>
+      <div class="flap"></div>
+      <div class="front"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">TOQUE NO ENVELOPE PARA ABRIR</div>
+
+  <article class="letter" id="letter">
+    <p>Meu amor, sei que vc achou que eu nao ia te dar um presentinho de Natal (eu acho) kkkkkkk</p>
+
+    <p>Mas vida, mesmo eu sendo esquecido, nao lembrando das coisas que vc me pede... saiba que eu sempre lembro de vc durante meu dia inteiro, posso esquecer do óbvio, mas isso é um problema que tenho :(</p>
+
+    <p>Mas amor, isso nunca vai me fazer esquecer que eu te amo, que vc é importante pra mim e muito menos esquecer de dias especiais. Meu amor eu te amo muito e sou grato por tudo que vc faz por mim, pela mulher incrível que vc é e por tudo tudo</p>
+
+    <p>Sim mor, vc me lembrou do seu panetone, peço desculpas por esquecer 😭</p>
+
+    <p>Mas eu espero que esteja presentinho que vc esta prestes a abrir te deixe muito feliz e que deixe seu Natal mais feliz ainda.</p>
+
+    <p>Me desculpa por ter uma memória de peixe amor, mas obrigado por ter paciência cmg ❤️</p>
+
+    <p>Eu te amo amor, nao sou bom com palavras, mas nesse textinho sem muito sentido esta muitos sentimentos meus, os mais profundos e é isso que quero passar pra você</p>
+
+    <p>Tive essa ideia de fazer uma cartinha digital pra vc, pq achei mt fofinho, e sempre que vc quiser vai poder entrar pra ler ❤️❤️</p>
+
+    <div class="signature">Com todo meu amor. <span class="flower">♥</span></div>
+  </article>
+
+  <a class="music" href="https://open.spotify.com/track/3tHfEsbQsvAdGQ2CUFeEx0" target="_blank" rel="noopener">
+    <span>♫</span> Ouvir nossa música no Spotify
+  </a>
+  <div class="footer">Feito com amor, especialmente para você ✿</div>
+</main>
+<script>
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  function openLetter() {
+    envelope.classList.add('open');
+    letter.classList.add('visible');
+    hint.textContent = 'UMA CARTINHA FEITA COM AMOR ❤️';
+  }
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+  });
+</script>
+</body>
+</html>
